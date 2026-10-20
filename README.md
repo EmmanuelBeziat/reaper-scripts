@@ -10,6 +10,16 @@ ReaPack scripts for REAPER.
 
 ---
 
+# Click Sync
+
+| Script | Action |
+|--------|--------|
+| **Click_Sync Sources to Metronome** | Copies the sound settings of the project metronome (samples, beat volumes, synth frequencies) to every Click source item that differs. Tempo, signature and pattern of each item are kept. Reports the fixed items and any metronome sample missing on this machine |
+
+The metronome is read from the saved `.rpp` file: save the project after changing it. To run it each time the project opens, set it as the project startup action (SWS).
+
+---
+
 # Helix Markers
 
 Place Line 6 Helix cues as markers instead of editing MIDI by hand. Both scripts run only when launched (preparation step, not during playback).

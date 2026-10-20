@@ -94,6 +94,12 @@ Remove: confirmation before deleting items.]]></changelog>
 				<changelog><![CDATA[Debug console log and full MIDI output list; fix status text display.]]></changelog>
 			</version>
 		</reapack>
+		<reapack name="Click Sync" type="script" desc="Give every Click source item the sounds of the project metronome.">
+			<version name="1.0.0" author="Emmanuel Béziat" time="2026-10-20T12:00:00Z">
+				<source main="main" file="Click_Sync Sources to Metronome.lua">https://raw.githubusercontent.com/EmmanuelBeziat/reaper-scripts/main/Click_Sync%20Sources%20to%20Metronome.lua</source>
+				<changelog><![CDATA[Initial Release]]></changelog>
+			</version>
+		</reapack>
 	</category>
 	<category name="MIDI">
 		<reapack name="Helix Markers" type="script" desc="Convert Helix cue markers (preset, setlist, snapshot) to MIDI and back.">
