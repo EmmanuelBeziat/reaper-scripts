@@ -72,6 +72,13 @@ Remove: confirmation before deleting items.]]></changelog>
 				<changelog><![CDATA[Initial Release]]></changelog>
 			</version>
 		</reapack>
+		<reapack name="Lyrics Web Timer" type="script" desc="Karaoke-style bar that fills up until the next lyrics change, on top of X-Raym's lyrics web interface.">
+			<version name="1.0.0" author="Emmanuel Béziat" time="2026-12-27T00:00:00Z">
+				<source main="main" file="Lyrics_Web Timer.lua">https://raw.githubusercontent.com/EmmanuelBeziat/reaper-scripts/main/Lyrics_Web%20Timer.lua</source>
+				<source type="webinterface" file="EB_Lyrics_Timer.html">https://raw.githubusercontent.com/EmmanuelBeziat/reaper-scripts/main/EB_Lyrics_Timer.html</source>
+				<changelog><![CDATA[Initial Release.]]></changelog>
+			</version>
+		</reapack>
 	</category>
 	<category name="MIDI">
 		<reapack name="Helix Markers" type="script" desc="Convert Helix cue markers (preset, setlist, snapshot) to MIDI and back.">

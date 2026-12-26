@@ -37,6 +37,17 @@ Expected values are set in `show-check/config.lua`. macOS only (uses `curl`, `pi
 
 ---
 
+# Lyrics Web Timer
+
+Adds a karaoke-style bar to X-Raym's lyrics web interface: it fills up until the next lyrics change (end of the current item, or start of the next one during a gap). X-Raym's files are not modified.
+
+1. Run **Lyrics_Web Timer** (also starts X-Raym's *Convert Lyrics track items notes for dedicated web browser interface* if needed).
+2. Open `EB_Lyrics_Timer.html` on the REAPER web interface, e.g. `http://localhost:8082/EB_Lyrics_Timer.html`.
+
+**Requirement:** X-Raym's script and `X-Raym_Lyrics.html` (X-Raym's ReaPack repository), and a track named **Lyrics** with text items.
+
+---
+
 # Helix Markers
 
 Place Line 6 Helix cues as markers instead of editing MIDI by hand. Both scripts run only when launched (preparation step, not during playback).

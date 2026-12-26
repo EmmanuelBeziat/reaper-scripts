@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Lyrics + timer</title>
+	<meta charset="utf-8"/>
+	<style>
+		html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+		iframe { display: block; width: 100%; height: 100%; border: 0; }
+	</style>
+</head>
+<body>
+<!-- Loads X-Raym's page as is and fills its bottom bar until the next lyrics change. Needs "Lyrics_Web Timer.lua" running. -->
+<iframe id="lyrics" allow="fullscreen" allowfullscreen></iframe>
+<script>
+const frame = document.getElementById('lyrics')
+
+function elapsedRatio(range, position) {
+	const [start, end] = range.split(' ').map(Number)
+	if (!(end > start)) return 0
+	return Math.min(1, Math.max(0, (position - start) / (end - start)))
+}
+
+function installTimer() {
+	const page = frame.contentWindow
+	const bar = page.document.getElementById('playstate')
+	const pageOnReply = page.wwr_onreply
+	if (!bar || !pageOnReply) {
+		console.error('X-Raym_Lyrics.html has changed: timer disabled')
+		return
+	}
+
+	let range = ''
+	bar.style.transformOrigin = 'left'
+
+	page.wwr_onreply = (results, ...args) => {
+		for (const line of results.split('\n')) {
+			const fields = line.split('\t')
+			if (fields[0] === 'EXTSTATE' && fields[1] === 'EB_LyricsTimer') range = fields[3] || ''
+			if (fields[0] === 'TRANSPORT') {
+				bar.style.transform = `scaleX(${elapsedRatio(range, Number(fields[2]))})`
+			}
+		}
+		pageOnReply(results, ...args)
+	}
+	page.wwr_req_recur('GET/EXTSTATE/EB_LyricsTimer/range', 10)
+	page.focus()
+}
+
+frame.addEventListener('load', installTimer)
+frame.src = 'X-Raym_Lyrics.html'
+</script>
+</body>
+</html>
